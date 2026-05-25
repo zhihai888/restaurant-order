@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>深夜食堂 · 点单</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== 遮罩层 ========== -->
+  <!-- 弹窗打开时显示，点击可关闭 -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- ========== 飞入动画小球 ========== -->
+  <!-- 加购时从按钮位置抛物线飞到购物车 -->
+  <div class="fly-dot" id="flyDot"></div>
+
+  <!-- ========== 主容器（手机一屏） ========== -->
+  <div class="app" id="app">
+
+    <!-- ========== 顶部栏 ========== -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="topbar-icon">🏮</span>
+        <div class="topbar-info">
+          <h1 class="topbar-title">深夜食堂</h1>
+          <span class="topbar-table">A3 区 · 桌号 05 · 2 人</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========== 分类标签栏 ========== -->
+    <!-- 横向滚动，点击切换菜品列表 -->
+    <nav class="category-bar" id="categoryBar">
+      <!-- JS 动态生成 -->
+    </nav>
+
+    <!-- ========== 菜品列表区 ========== -->
+    <!-- 按分类分组展示，每道菜一个卡片 -->
+    <main class="menu-list" id="menuList">
+      <!-- JS 动态生成 -->
+    </main>
+
+    <!-- ========== 底部购物车栏 ========== -->
+    <!-- 常驻底部，显示已选数量和总价 -->
+    <footer class="cart-bar" id="cartBar">
+      <div class="cart-bar-left" id="cartBarLeft">
+        <div class="cart-icon-wrap">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </div>
+        <div class="cart-summary">
+          <span class="cart-total" id="cartTotal">¥0</span>
+          <span class="cart-hint">点击查看详情</span>
+        </div>
+      </div>
+      <button class="cart-checkout-btn disabled" id="checkoutBtn" disabled>去结算</button>
+    </footer>
+
+  </div>
+
+  <!-- ========== 菜品详情弹窗（底部半屏） ========== -->
+  <div class="detail-panel" id="detailPanel">
+    <div class="detail-handle"></div>
+    <div class="detail-content" id="detailContent">
+      <!-- JS 动态填充 -->
+    </div>
+  </div>
+
+  <!-- ========== 购物车列表弹窗（底部半屏） ========== -->
+  <div class="cart-panel" id="cartPanel">
+    <div class="cart-panel-handle"></div>
+    <div class="cart-panel-header">
+      <h3>已选商品</h3>
+      <button class="cart-clear-btn" id="cartClearBtn">🗑 清空</button>
+    </div>
+    <div class="cart-panel-list" id="cartPanelList">
+      <!-- JS 动态填充 -->
+    </div>
+    <div class="cart-panel-footer">
+      <span class="cart-panel-total" id="cartPanelTotal">合计：¥0</span>
+      <button class="cart-panel-checkout" id="cartPanelCheckout">去结算</button>
+    </div>
+  </div>
+
+  <!-- ========== 下单确认弹窗 ========== -->
+  <div class="confirm-modal" id="confirmModal">
+    <div class="confirm-card">
+      <div class="confirm-header">
+        <h3>📋 确认订单</h3>
+        <span class="confirm-table">桌号 05 · A3 区</span>
+      </div>
+      <div class="confirm-list" id="confirmList">
+        <!-- JS 动态填充 -->
+      </div>
+      <div class="confirm-footer">
+        <span class="confirm-total" id="confirmTotal">合计：¥0</span>
+        <div class="confirm-actions">
+          <button class="confirm-cancel-btn" id="confirmCancelBtn">再想想</button>
+          <button class="confirm-submit-btn" id="confirmSubmitBtn">确认下单</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 下单成功提示 ========== -->
+  <div class="toast" id="toast">✅ 下单成功！请耐心等待...</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
